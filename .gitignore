@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains API keys)
+.env
+backend/.env
+
+# Claude Code project file
+CLAUDE.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+tmpclaude-*
+
+# IDE
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/

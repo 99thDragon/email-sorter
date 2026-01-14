@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Email Sorter</h1>
+      <div id="status-indicator" class="status disconnected">
+        <span class="dot"></span>
+        <span class="text">Checking...</span>
+      </div>
+    </header>
+
+    <!-- Auth Section -->
+    <section id="auth-section" class="section">
+      <button id="login-btn" class="btn primary">
+        Connect Gmail
+      </button>
+      <button id="logout-btn" class="btn secondary hidden">
+        Disconnect
+      </button>
+    </section>
+
+    <!-- Main Controls -->
+    <section id="controls-section" class="section hidden">
+      <button id="sort-btn" class="btn primary large">
+        Sort My Emails
+      </button>
+
+      <div id="progress" class="progress hidden">
+        <div class="progress-bar"></div>
+        <span class="progress-text">Sorting...</span>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results-section" class="section hidden">
+      <h3>Sorting Results</h3>
+      <div class="stats">
+        <div class="stat critical">
+          <span class="count" id="critical-count">0</span>
+          <span class="label">Critical</span>
+        </div>
+        <div class="stat high">
+          <span class="count" id="high-count">0</span>
+          <span class="label">High</span>
+        </div>
+        <div class="stat medium">
+          <span class="count" id="medium-count">0</span>
+          <span class="label">Medium</span>
+        </div>
+        <div class="stat low">
+          <span class="count" id="low-count">0</span>
+          <span class="label">Low</span>
+        </div>
+        <div class="stat archive">
+          <span class="count" id="archive-count">0</span>
+          <span class="label">Archive</span>
+        </div>
+      </div>
+
+      <button id="apply-btn" class="btn success">
+        Apply Labels to Gmail
+      </button>
+    </section>
+
+    <!-- Status Messages -->
+    <div id="message" class="message hidden"></div>
+
+    <!-- Footer -->
+    <footer>
+      <a href="#" id="settings-link">Settings</a>
+      <span class="separator">|</span>
+      <span id="ollama-status">AI: Checking...</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

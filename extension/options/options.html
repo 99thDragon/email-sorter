@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Email Sorter Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Email Sorter Settings</h1>
+      <p class="subtitle">Configure how your emails are sorted and displayed</p>
+    </header>
+
+    <main>
+      <!-- General Settings -->
+      <section class="card">
+        <h2>General</h2>
+
+        <div class="form-group">
+          <label class="toggle">
+            <input type="checkbox" id="autoSort">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Auto-sort when Gmail opens</span>
+          </label>
+          <p class="help-text">Automatically sort emails when you open Gmail</p>
+        </div>
+
+        <div class="form-group">
+          <label class="toggle">
+            <input type="checkbox" id="autoArchive">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Auto-archive low priority emails</span>
+          </label>
+          <p class="help-text">Automatically archive emails marked as "Archive" urgency</p>
+        </div>
+
+        <div class="form-group">
+          <label for="emailLimit">Emails to sort</label>
+          <select id="emailLimit">
+            <option value="25">25 emails</option>
+            <option value="50" selected>50 emails</option>
+            <option value="100">100 emails</option>
+            <option value="200">200 emails</option>
+          </select>
+          <p class="help-text">Number of recent emails to analyze</p>
+        </div>
+      </section>
+
+      <!-- VIP Senders -->
+      <section class="card">
+        <h2>VIP Senders</h2>
+        <p class="section-desc">Emails from these senders will always be marked as High priority</p>
+
+        <div class="tag-input-container">
+          <div id="vipSenders" class="tags"></div>
+          <input type="text" id="vipInput" placeholder="Enter email or name, press Enter">
+        </div>
+      </section>
+
+      <!-- Blocked Senders -->
+      <section class="card">
+        <h2>Blocked Senders</h2>
+        <p class="section-desc">Emails from these senders will always be marked for Archive</p>
+
+        <div class="tag-input-container">
+          <div id="blockedSenders" class="tags"></div>
+          <input type="text" id="blockedInput" placeholder="Enter email or name, press Enter">
+        </div>
+      </section>
+
+      <!-- Keywords -->
+      <section class="card">
+        <h2>Critical Keywords</h2>
+        <p class="section-desc">Emails containing these words will be marked Critical</p>
+
+        <div class="tag-input-container">
+          <div id="criticalKeywords" class="tags"></div>
+          <input type="text" id="criticalInput" placeholder="Enter keyword, press Enter">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Low Priority Keywords</h2>
+        <p class="section-desc">Emails containing these words will be marked Low priority</p>
+
+        <div class="tag-input-container">
+          <div id="lowKeywords" class="tags"></div>
+          <input type="text" id="lowInput" placeholder="Enter keyword, press Enter">
+        </div>
+      </section>
+
+      <!-- Colors -->
+      <section class="card">
+        <h2>Urgency Colors</h2>
+        <p class="section-desc">Customize the colors for each urgency level</p>
+
+        <div class="color-grid">
+          <div class="color-item">
+            <label for="colorCritical">Critical</label>
+            <input type="color" id="colorCritical" value="#ef4444">
+          </div>
+          <div class="color-item">
+            <label for="colorHigh">High</label>
+            <input type="color" id="colorHigh" value="#f97316">
+          </div>
+          <div class="color-item">
+            <label for="colorMedium">Medium</label>
+            <input type="color" id="colorMedium" value="#eab308">
+          </div>
+          <div class="color-item">
+            <label for="colorLow">Low</label>
+            <input type="color" id="colorLow" value="#22c55e">
+          </div>
+          <div class="color-item">
+            <label for="colorArchive">Archive</label>
+            <input type="color" id="colorArchive" value="#9ca3af">
+          </div>
+        </div>
+      </section>
+
+      <!-- Save Button -->
+      <div class="actions">
+        <button id="saveBtn" class="btn primary">Save Settings</button>
+        <button id="resetBtn" class="btn secondary">Reset to Defaults</button>
+        <span id="saveStatus" class="save-status"></span>
+      </div>
+    </main>
+
+    <footer>
+      <p>Email Sorter v1.0.0</p>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

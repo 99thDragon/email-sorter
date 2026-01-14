@@ -1,0 +1,64 @@
+/* Email Sorter - Gmail Integration Styles */
+
+/* Badge animation on first apply */
+.email-sorter-badge {
+  animation: badge-appear 0.3s ease-out;
+}
+
+@keyframes badge-appear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Hover effect on sorted rows */
+tr[jscontroller]:has(.email-sorter-badge):hover {
+  filter: brightness(0.98);
+}
+
+/* Sort button in toolbar */
+.email-sorter-btn {
+  margin-left: 8px;
+}
+
+.email-sorter-btn .T-I:hover {
+  background: #2563eb !important;
+}
+
+.email-sorter-btn .T-I:active {
+  transform: scale(0.98);
+}
+
+/* Critical emails get a left border accent */
+tr[jscontroller]:has(.email-sorter-badge[data-urgency="critical"]) {
+  border-left: 3px solid #ef4444 !important;
+}
+
+tr[jscontroller]:has(.email-sorter-badge[data-urgency="high"]) {
+  border-left: 3px solid #f97316 !important;
+}
+
+/* Archive emails are slightly faded */
+tr[jscontroller]:has(.email-sorter-badge[data-urgency="archive"]) {
+  opacity: 0.7;
+}
+
+tr[jscontroller]:has(.email-sorter-badge[data-urgency="archive"]):hover {
+  opacity: 1;
+}
+
+/* Badge tooltip styling */
+.email-sorter-badge[title] {
+  cursor: help;
+}
+
+/* Ensure badges don't break Gmail layout */
+.email-sorter-badge {
+  position: relative;
+  z-index: 1;
+}
