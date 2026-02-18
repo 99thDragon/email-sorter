@@ -16,10 +16,27 @@ module.exports = {
     ]
   },
 
-  // Ollama
+  // OpenRouter (primary AI)
+  openrouter: {
+    apiKey: process.env.OPENROUTER_API_KEY || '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',
+    model: process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.2-3b-instruct:free'
+  },
+
+  // Ollama (fallback AI)
   ollama: {
     host: process.env.OLLAMA_HOST || 'http://localhost:11434',
     model: process.env.OLLAMA_MODEL || 'llama3.2'
+  },
+
+  // Session
+  sessionSecret: process.env.SESSION_SECRET,
+
+  // Cache
+  cacheTTL: parseInt(process.env.CACHE_TTL) || 3600,
+
+  // Rate Limiting
+  rateLimit: {
+    max: parseInt(process.env.RATE_LIMIT_MAX) || 100
   },
 
   // CORS - restrict to extension origin

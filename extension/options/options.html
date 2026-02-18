@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="UTF-8">
   <title>Email Sorter Settings</title>
   <link rel="stylesheet" href="options.css">
 </head>
+
 <body>
   <div class="container">
     <header>
-      <h1>Email Sorter Settings</h1>
-      <p class="subtitle">Configure how your emails are sorted and displayed</p>
+      <div class="header-content">
+        <h1>Dog House Settings 🐕</h1>
+        <p class="subtitle">Teach your email dog new tricks!</p>
+      </div>
     </header>
 
     <main>
       <!-- General Settings -->
       <section class="card">
-        <h2>General</h2>
+        <h2>Fetch Rules 🦴</h2>
 
         <div class="form-group">
           <label class="toggle">
@@ -47,10 +51,30 @@
         </div>
       </section>
 
+      <!-- AI Provider Settings -->
+      <section class="card">
+        <h2>Brain Power 🧠</h2>
+        <p class="section-desc">Choose who does the thinking. Ollama is your local smart dog.</p>
+
+        <div class="form-group">
+          <label for="openrouterKey">OpenRouter API Key (Optional)</label>
+          <input type="password" id="openrouterKey" placeholder="sk-or-v1-...">
+          <p class="help-text">Leave empty to use Ollama (local AI). <a href="https://openrouter.ai/keys"
+              target="_blank">Get a key</a></p>
+        </div>
+
+        <div class="ai-status">
+          <div class="status-item">
+            <span class="status-label">Current Provider:</span>
+            <span id="currentProvider" class="status-value">Ollama (Local)</span>
+          </div>
+        </div>
+      </section>
+
       <!-- VIP Senders -->
       <section class="card">
-        <h2>VIP Senders</h2>
-        <p class="section-desc">Emails from these senders will always be marked as High priority</p>
+        <h2>VIP Pack Members 🌟</h2>
+        <p class="section-desc">Emails from these humans are always treated as treats (High Priority)!</p>
 
         <div class="tag-input-container">
           <div id="vipSenders" class="tags"></div>
@@ -60,8 +84,8 @@
 
       <!-- Blocked Senders -->
       <section class="card">
-        <h2>Blocked Senders</h2>
-        <p class="section-desc">Emails from these senders will always be marked for Archive</p>
+        <h2>In the Doghouse 🚫</h2>
+        <p class="section-desc">Bad senders! These go straight to archive/trash.</p>
 
         <div class="tag-input-container">
           <div id="blockedSenders" class="tags"></div>
@@ -71,8 +95,8 @@
 
       <!-- Keywords -->
       <section class="card">
-        <h2>Critical Keywords</h2>
-        <p class="section-desc">Emails containing these words will be marked Critical</p>
+        <h2>Bark at These 🚨</h2>
+        <p class="section-desc">If an email has these words, your dog will bark loudly (Critical)!</p>
 
         <div class="tag-input-container">
           <div id="criticalKeywords" class="tags"></div>
@@ -81,8 +105,8 @@
       </section>
 
       <section class="card">
-        <h2>Low Priority Keywords</h2>
-        <p class="section-desc">Emails containing these words will be marked Low priority</p>
+        <h2>Let Sleeping Dogs Lie 💤</h2>
+        <p class="section-desc">Quiet words that don't need attention right now.</p>
 
         <div class="tag-input-container">
           <div id="lowKeywords" class="tags"></div>
@@ -92,8 +116,8 @@
 
       <!-- Colors -->
       <section class="card">
-        <h2>Urgency Colors</h2>
-        <p class="section-desc">Customize the colors for each urgency level</p>
+        <h2>Collar Colors 🎨</h2>
+        <p class="section-desc">Pick the best colors for your labels.</p>
 
         <div class="color-grid">
           <div class="color-item">
@@ -119,6 +143,17 @@
         </div>
       </section>
 
+      <!-- Danger Zone -->
+      <section class="card" style="border-color: #fca5a5;">
+        <h2 style="color: #ef4444;">Danger Zone ⚠️</h2>
+        <p class="section-desc">Disconnect from your Gmail account.</p>
+
+        <button id="disconnectBtn" class="btn secondary"
+          style="color: #ef4444; background: #fef2f2; border: 1px solid #fee2e2;">
+          Disconnect Account
+        </button>
+      </section>
+
       <!-- Save Button -->
       <div class="actions">
         <button id="saveBtn" class="btn primary">Save Settings</button>
@@ -133,5 +168,27 @@
   </div>
 
   <script src="options.js"></script>
+
+  <!-- Chat Assistant -->
+  <div id="chat-fab" class="chat-fab" title="Ask Email Dog">
+    🐶
+  </div>
+
+  <div id="chat-window" class="chat-window hidden">
+    <div class="chat-header">
+      <span>Email Dog Assistant 🐕</span>
+      <span id="close-chat" class="close-chat">&times;</span>
+    </div>
+    <div id="chat-messages" class="chat-messages">
+      <div class="message assistant">
+        Woof! I'm here to help you set up your settings. Ask me anything! 🐾
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask about settings..." />
+      <button id="send-chat-btn">➤</button>
+    </div>
+  </div>
 </body>
+
 </html>

@@ -1,23 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Email Sorter",
-  "version": "1.0.0",
-  "description": "AI-powered email urgency sorter for Gmail",
-
+  "name": "Email Sorter - AI Priority Assistant",
+  "version": "1.1.0",
+  "description": "Automatically sort Gmail emails by urgency using local AI. Save time and focus on what matters most.",
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "notifications"
   ],
-
   "host_permissions": [
     "http://localhost:3000/*",
     "https://mail.google.com/*"
   ],
-
   "background": {
     "service_worker": "background.js"
   },
-
   "action": {
     "default_popup": "popup/popup.html",
     "default_icon": {
@@ -26,17 +23,34 @@
       "128": "icons/icon128.png"
     }
   },
-
   "options_page": "options/options.html",
-
   "content_scripts": [
     {
-      "matches": ["https://mail.google.com/*"],
-      "js": ["content.js"],
-      "css": ["content.css"]
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ]
     }
   ],
-
+  "commands": {
+    "sort-emails": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Sort emails by urgency"
+    },
+    "open-settings": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Open extension settings"
+    }
+  },
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

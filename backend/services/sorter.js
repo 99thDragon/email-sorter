@@ -1,13 +1,43 @@
 const gmailService = require('./gmail');
 const ollamaService = require('./ollama');
 
-// Default urgency labels in Gmail
+// Track which AI service is being used
+let currentAIService = null;
+
+// Classify emails using Ollama
+async function classifyWithAI(emails) {
+  try {
+    const ollamaStatus = await ollamaService.checkOllamaStatus();
+    if (ollamaStatus.running) {
+      console.log('[Sorter] Using Ollama for classification');
+      currentAIService = 'ollama';
+      return await ollamaService.classifyEmails(emails);
+    }
+    console.log('[Sorter] Ollama not running');
+  } catch (error) {
+    console.log('[Sorter] Ollama error:', error.message);
+  }
+
+  // Ollama not available - return default classification
+  console.log('[Sorter] AI not available, using default classification');
+  currentAIService = null;
+  return emails.map(email => ({
+    ...email,
+    classification: { urgency: 'medium', reason: 'AI not available' }
+  }));
+}
+
+// Get current AI service status
+function getAIStatus() {
+  return currentAIService;
+}
+
+// Default urgency labels in Gmail (archive removed - not needed)
 const URGENCY_LABELS = {
   critical: 'EmailSorter/Critical',
   high: 'EmailSorter/High',
   medium: 'EmailSorter/Medium',
-  low: 'EmailSorter/Low',
-  archive: 'EmailSorter/Archive'
+  low: 'EmailSorter/Low'
 };
 
 // Sort emails and return classifications
@@ -22,10 +52,10 @@ async function sortEmails(emails, userRules = {}) {
   const needsAI = preProcessed.filter(e => !e.ruleOverride);
   const hasOverride = preProcessed.filter(e => e.ruleOverride);
 
-  // Get AI classifications
+  // Get AI classifications using Ollama
   let aiClassified = [];
   if (needsAI.length > 0) {
-    aiClassified = await ollamaService.classifyEmails(needsAI);
+    aiClassified = await classifyWithAI(needsAI);
   }
 
   // Merge results
@@ -94,9 +124,11 @@ function applyUserRules(email, rules) {
 
 // Apply labels to Gmail
 async function applyLabelsToGmail(sortedEmails, options = {}) {
+  console.log(`[Sorter] Starting label application for ${sortedEmails.length} emails`);
+
   const results = {
     labeled: 0,
-    archived: 0,
+    skipped: 0,
     errors: []
   };
 
@@ -105,19 +137,25 @@ async function applyLabelsToGmail(sortedEmails, options = {}) {
       const urgency = email.classification?.urgency || 'medium';
       const labelName = URGENCY_LABELS[urgency];
 
+      // Skip emails with no label (e.g., archive)
+      if (!labelName) {
+        console.log(`[Sorter] Email ${email.id}: urgency=${urgency}, skipping (no label)`);
+        results.skipped++;
+        continue;
+      }
+
+      console.log(`[Sorter] Email ${email.id}: urgency=${urgency}, label=${labelName}`);
+
       // Get or create the label
       const labelId = await gmailService.getOrCreateLabel(labelName, urgency);
+      console.log(`[Sorter] Got label ID: ${labelId}`);
 
-      // Apply the label
-      await gmailService.applyLabel(email.id, labelId);
+      // Apply the label (will remove old urgency labels automatically)
+      await gmailService.applyLabel(email.id, labelId, email.labelIds || []);
       results.labeled++;
-
-      // Auto-archive if enabled and urgency is 'archive'
-      if (options.autoArchive && urgency === 'archive') {
-        await gmailService.moveMessage(email.id, 'archive');
-        results.archived++;
-      }
+      console.log(`[Sorter] Applied label to email ${email.id}`);
     } catch (error) {
+      console.error(`[Sorter] Error applying label to ${email.id}:`, error.message);
       results.errors.push({
         emailId: email.id,
         error: error.message
@@ -125,6 +163,7 @@ async function applyLabelsToGmail(sortedEmails, options = {}) {
     }
   }
 
+  console.log(`[Sorter] Label application complete: ${results.labeled} labeled, ${results.skipped} skipped, ${results.errors.length} errors`);
   return results;
 }
 
@@ -136,14 +175,18 @@ function getSortingStats(sortedEmails) {
       critical: 0,
       high: 0,
       medium: 0,
-      low: 0,
-      archive: 0
+      low: 0
     }
   };
 
   for (const email of sortedEmails) {
     const urgency = email.classification?.urgency || 'medium';
-    stats.byUrgency[urgency]++;
+    // Count archive as low since we removed archive label
+    if (urgency === 'archive') {
+      stats.byUrgency.low++;
+    } else if (stats.byUrgency[urgency] !== undefined) {
+      stats.byUrgency[urgency]++;
+    }
   }
 
   return stats;
@@ -154,5 +197,6 @@ module.exports = {
   applyUserRules,
   applyLabelsToGmail,
   getSortingStats,
+  getAIStatus,
   URGENCY_LABELS
 };

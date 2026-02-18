@@ -35,6 +35,9 @@ async function handleMessage(request, sender) {
     case 'checkOllama':
       return await checkOllamaStatus();
 
+    case 'checkAI':
+      return await checkAIStatus();
+
     case 'getSettings':
       return await getSettings();
 
@@ -113,12 +116,22 @@ async function checkOllamaStatus() {
   }
 }
 
+// Check AI status (OpenRouter + Ollama)
+async function checkAIStatus() {
+  try {
+    return await apiCall('/sort/ai-status');
+  } catch (error) {
+    return { openrouter: false, ollama: false, error: error.message };
+  }
+}
+
 // Settings functions
 async function getSettings() {
   return browserAPI.storage.sync.get({
     // Default settings
     autoSort: false,
     autoArchive: false,
+    autoApplyLabels: true, // Apply labels automatically after sorting
     emailLimit: 50,
     sortInterval: 15, // minutes
     vipSenders: [],

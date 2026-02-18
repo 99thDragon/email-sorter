@@ -1,6 +1,6 @@
 {
   "name": "email-sorter-backend",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Backend server for email sorting extension",
   "main": "server.js",
   "scripts": {
@@ -11,6 +11,9 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
-    "googleapis": "^140.0.1"
+    "express-rate-limit": "^7.1.5",
+    "express-session": "^1.18.0",
+    "googleapis": "^140.0.1",
+    "node-cache": "^5.1.2"
   }
 }

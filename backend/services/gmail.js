@@ -118,13 +118,13 @@ async function getOrCreateLabel(labelName, color) {
     return existingLabel.id;
   }
 
-  // Create new label
+  // Create new label - using Gmail's allowed color palette
+  // See: https://developers.google.com/gmail/api/reference/rest/v1/users.labels
   const colorMap = {
-    critical: { backgroundColor: '#cc3a21', textColor: '#ffffff' },
-    high: { backgroundColor: '#fa903e', textColor: '#ffffff' },
-    medium: { backgroundColor: '#f2c960', textColor: '#000000' },
-    low: { backgroundColor: '#68dfa9', textColor: '#000000' },
-    archive: { backgroundColor: '#c2c2c2', textColor: '#000000' }
+    critical: { backgroundColor: '#cc3a21', textColor: '#ffffff' },  // Dark red
+    high: { backgroundColor: '#cc3a21', textColor: '#ffffff' },      // Red (closest to #c5221f)
+    medium: { backgroundColor: '#fbe983', textColor: '#000000' },    // Yellow (closest to #fbbc04)
+    low: { backgroundColor: '#16a766', textColor: '#ffffff' }        // Green (closest to #34a853)
   };
 
   const newLabel = await gmail.users.labels.create({
@@ -140,18 +140,55 @@ async function getOrCreateLabel(labelName, color) {
   return newLabel.data.id;
 }
 
-// Apply label to message
-async function applyLabel(messageId, labelId) {
+// Apply label to message (removes old urgency labels first)
+async function applyLabel(messageId, labelId, currentLabelIds = []) {
   const auth = getAuthenticatedClient();
   const gmail = google.gmail({ version: 'v1', auth });
 
-  await gmail.users.messages.modify({
-    userId: 'me',
-    id: messageId,
-    requestBody: {
-      addLabelIds: [labelId]
-    }
-  });
+  // Get all existing labels to find EmailSorter labels
+  const labelsResponse = await gmail.users.labels.list({ userId: 'me' });
+  const allLabels = labelsResponse.data.labels || [];
+
+  // Find all EmailSorter urgency labels
+  const urgencyLabelIds = allLabels
+    .filter(label => label.name.startsWith('EmailSorter/'))
+    .map(label => label.id);
+
+  // Find which urgency labels this email currently has
+  const existingUrgencyLabels = currentLabelIds.filter(id =>
+    urgencyLabelIds.includes(id)
+  );
+
+  // 1. Filter out the target label from removal list
+  // We don't want to remove the label we are trying to add!
+  const labelsToRemove = existingUrgencyLabels.filter(id => id !== labelId);
+
+  // 2. Check if we actually need to add the target label
+  const alreadyHasTarget = currentLabelIds.includes(labelId);
+
+  // 3. Optimization: If already has target and no bad labels to remove -> DONE
+  if (alreadyHasTarget && labelsToRemove.length === 0) {
+    return; // Already correct! Fast exit.
+  }
+
+  // 4. Construct request
+  const modifications = {};
+
+  if (!alreadyHasTarget) {
+    modifications.addLabelIds = [labelId];
+  }
+
+  if (labelsToRemove.length > 0) {
+    modifications.removeLabelIds = labelsToRemove;
+  }
+
+  if (Object.keys(modifications).length > 0) {
+    await gmail.users.messages.modify({
+      userId: 'me',
+      id: messageId,
+      requestBody: modifications
+    });
+  }
 }
 
 // Move message to folder (archive or trash)

@@ -30,9 +30,37 @@
         Sort My Emails
       </button>
 
-      <div id="progress" class="progress hidden">
-        <div class="progress-bar"></div>
-        <span class="progress-text">Sorting...</span>
+      <label class="checkbox-option">
+        <input type="checkbox" id="auto-apply-checkbox">
+        <span>Auto-apply labels after sorting</span>
+      </label>
+
+      <div id="progress" class="progress-container hidden">
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-status">
+          <span class="progress-text" id="progress-text">Preparing...</span>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-steps" id="progress-steps">
+          <div class="step" id="step-fetch">
+            <span class="step-dot"></span>
+            <span class="step-label">Fetching emails</span>
+          </div>
+          <div class="step" id="step-analyze">
+            <span class="step-dot"></span>
+            <span class="step-label">AI analysis</span>
+          </div>
+          <div class="step" id="step-sort">
+            <span class="step-dot"></span>
+            <span class="step-label">Sorting</span>
+          </div>
+          <div class="step hidden" id="step-apply">
+            <span class="step-dot"></span>
+            <span class="step-label">Applying labels</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -55,10 +83,6 @@
         <div class="stat low">
           <span class="count" id="low-count">0</span>
           <span class="label">Low</span>
-        </div>
-        <div class="stat archive">
-          <span class="count" id="archive-count">0</span>
-          <span class="label">Archive</span>
         </div>
       </div>
 

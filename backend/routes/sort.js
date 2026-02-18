@@ -21,6 +21,33 @@ router.get('/status', async (req, res) => {
   res.json(status);
 });
 
+// GET /sort/ai-status - Check Ollama status
+router.get('/ai-status', async (req, res) => {
+  const ollamaStatus = await ollamaService.checkOllamaStatus().catch(() => ({ running: false }));
+
+  res.json({
+    openrouter: false,
+    ollama: ollamaStatus.running || false,
+    current: sorterService.getAIStatus()
+  });
+});
+
+// POST /sort/chat - Chat with AI about settings
+router.post('/chat', async (req, res, next) => {
+  try {
+    const { message, history, settings } = req.body;
+
+    if (!message) {
+      return res.status(400).json({ error: 'Message required' });
+    }
+
+    const response = await ollamaService.chat(message, settings || {}, history || []);
+    res.json(response);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // POST /sort - Sort emails using AI
 router.post('/', requireAuth, async (req, res, next) => {
   try {
